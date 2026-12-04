@@ -1,0 +1,6 @@
+# User accounting data, backups, and printouts
+Udskrifter/
+C/*
+!C/.gitkeep
+DISKETTE/*
+!DISKETTE/.gitkeep
