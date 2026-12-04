@@ -2,6 +2,8 @@
 
 Med denne mappe kører det rigtige, gamle PC-Plus på en moderne Windows-, Mac- eller Linux-computer - præcis som på den gamle bærbare, med alle regnskaber. Det sker i DOSBox-X, et gratis program der efterligner en gammel DOS-pc.
 
+> **Dette repository er et startsæt, ikke en færdig installation.** Det indeholder kun startfilerne og opsætningen til DOSBox-X. PC-Plus og regnskabsdata følger **ikke** med. Du kloner det ned på din egen computer og lægger selv din egen kopi af PC-Plus fra den gamle maskine ind (trin 1 og 2 nedenfor).
+
 
 ## Opsætning
 
@@ -20,7 +22,13 @@ Programmet hedder `PCPLUS.COM`, og regnskaberne ligger i samme mappe (eller i un
 ### 2. KLARGØR DEN NYE COMPUTER
 
   a) Installér DOSBox-X (gratis): https://dosbox-x.com
-  b) Læg denne mappe et sted uden mellemrum i navnet, fx `C:\PCPLUS-DOS` (Windows) eller i din hjemmemappe (Mac).
+  b) Klon dette repository til et sted uden mellemrum i navnet, fx `C:\PCPLUS-DOS` (Windows) eller `PCPLUS-DOS` i din hjemmemappe (Mac/Linux):
+
+     ```
+     git clone https://github.com/Turmz/pc-plus-dosbox.git PCPLUS-DOS
+     ```
+
+     (Ingen Git? Klik på **Code > Download ZIP** på GitHub-siden, pak filen ud og omdøb mappen til `PCPLUS-DOS`.)
   c) Kopiér mappen PCPLUS fra USB-stikket ind i undermappen `C` her, så den ligger som: `PCPLUS-DOS\C\PCPLUS\PCPLUS.COM`
 
 
@@ -41,7 +49,9 @@ Programmet hedder `PCPLUS.COM`, og regnskaberne ligger i samme mappe (eller i un
 ### SIKKERHEDSKOPI
 PC-Plus kan kun tage sikkerhedskopi til diskettedrev `A:`. Her er `A:` i stedet mappen `DISKETTE` - så PC-Plus' egen sikkerhedskopi virker igen, og kopierne havner i en almindelig mappe.
 
-Den nemmeste sikkerhedskopi af ALT er dog bare at kopiere hele denne mappe (`PCPLUS-DOS`) til et USB-stik eller en sky-mappe en gang imellem.
+Den nemmeste sikkerhedskopi af ALT er dog bare at kopiere hele denne mappe (`PCPLUS-DOS`) til et USB-stik eller en sky-mappe en gang imellem. Mappen indeholder dine regnskaber, så brug helst et krypteret USB-stik eller en krypteret skytjeneste.
+
+**Skub aldrig din egen kopi tilbage til GitHub.** Dit PC-Plus-program, dine regnskaber, sikkerhedskopier og udskrifter ligger i `C`, `DISKETTE` og `Udskrifter`. `.gitignore` holder dem ude af Git, men `git add -f`, en ændret `.gitignore` eller data gemt i andre mapper kan stadig få dem med. Bruger du Git til din kopi, så tjek `git status` før hver commit.
 
 
 ### HVIS NOGET DRILLER
